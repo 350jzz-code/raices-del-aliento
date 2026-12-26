@@ -17,9 +17,9 @@ function banner(){const l=S.checks[S.checks.length-1];if(!l)return `<div class="
  const d=days(l.ts);if(d>=5)return `<div class="banner">Hace ${d} días que no te escribes. Un minuto abajo, en «cómo te sientes hoy», mantiene el hilo.</div>`;
  if(d>=3)return `<div class="banner">Han pasado ${d} días desde tu última entrada: ¿cómo estás hoy?</div>`;return ""}
 function home(){const [n,x]=nivel();
- return `<h1>Raíces del Aliento</h1><p class="mut">Un libro-aventura donde tus decisiones echan raíces. Cada capítulo tiene tres raíces: recorre al menos dos para abrir el siguiente, y vuelve cuando quieras. Eres <b>${n}</b> y llevas ${x} de 80 puntos.</p>
+ return `<h1>Raíces del Aliento</h1><p class="mut">Un libro-aventura donde tus decisiones echan raíces. Cada capítulo tiene varias raíces: recorre al menos dos para abrir el siguiente, y vuelve cuando quieras. Eres <b>${n}</b> y llevas ${x} de 80 puntos.</p>
  <div class="bar"><i style="width:${x/80*100}%"></i></div><p><a class="btn" href="#/mapa" style="text-decoration:none">🗺️ Ver el mapa del árbol</a></p>${banner()}
- <div class="grid">${CAPS.map((c,i)=>unlocked(i)?`<a class="node" href="#/c/${c.id}" style="--ac:${COLOR[c.id]}"><b>${esc(c.titulo)}</b><small class="mut">${esc(c.nivel)} · ${walked(c)}/3 raíces${S.mis[c.id]?" · misión ✓":""}</small></a>`:`<div class="node lock" style="--ac:${COLOR[c.id]}"><b>${esc(c.titulo)}</b><small class="mut">🔒 Recorre dos raíces del capítulo anterior</small></div>`).join("")}</div>`}
+ <div class="grid">${CAPS.map((c,i)=>unlocked(i)?`<a class="node" href="#/c/${c.id}" style="--ac:${COLOR[c.id]}"><b>${esc(c.titulo)}</b><small class="mut">${esc(c.nivel)} · ${walked(c)}/${c.raices.length} raíces${S.mis[c.id]?" · misión ✓":""}</small></a>`:`<div class="node lock" style="--ac:${COLOR[c.id]}"><b>${esc(c.titulo)}</b><small class="mut">🔒 Recorre dos raíces del capítulo anterior</small></div>`).join("")}</div>`}
 function chapter(id){const i=CAPS.findIndex(c=>c.id===id),c=CAPS[i];if(!c)return home();if(!unlocked(i))return `<p>Este capítulo aún está cerrado.</p><a href="#/">Volver</a>`;
  return `<div style="--ac:${COLOR[c.id]}"><a href="#/">← Inicio</a> · <a href="#/mapa">Mapa del árbol</a><h1 class="ac">${esc(c.titulo)}</h1><p>${esc(c.intro)}</p>
  <h2>¿Qué raíz sigues?</h2>${c.raices.map(r=>`<a class="choice" href="#/r/${r.id}" style="text-decoration:none"><b>${S.done[r.id]?"✓ ":""}${esc(r.t)}</b><small>${esc(r.d)} · +${r.xp} puntos</small></a>`).join("")}
@@ -32,11 +32,12 @@ function root(id){const c=CAPS.find(c=>c.raices.some(r=>r.id===id)),r=allRoots.f
  <p><button class="btn" id="done">${S.done[r.id]?"Ya recorrida ✓ (quitar)":"He recorrido esta raíz (+"+r.xp+")"}</button></p>
  ${(()=>{const L=CONEX.filter(c=>c[0]===id||c[1]===id);return L.length?`<h2>Conexiones</h2>${L.map(c=>{const o=allRoots.find(r=>r.id===(c[0]===id?c[1]:c[0]));return `<div class="card"><a href="#/r/${o.id}">${esc(o.t)}</a><br><span class="mut">${esc(c[2])}</span></div>`}).join("")}`:""})()}
  <h2>Y ahora…</h2><a class="choice" href="#/c/${c.id}" style="text-decoration:none">Volver al capítulo y elegir otra raíz</a>${next?`<a class="choice" href="#/r/${next.id}" style="text-decoration:none">Seguir por «${esc(next.t)}»</a>`:""}</div>`}
-function pos(ci,ri){const y=820-ci*135,off=[[-105,-12],[105,-12],[0,-58]][ri];return [180+off[0],y+off[1]]}
-function mapa(){const W=360,H=900;let svg=`<svg viewBox="0 0 ${W} ${H}" class="mapsvg" role="img" aria-label="Mapa del árbol: seis capítulos con tres raíces cada uno">
+function loc(k){for(let ci=0;ci<CAPS.length;ci++){if(k<CAPS[ci].raices.length)return [ci,k];k-=CAPS[ci].raices.length}}
+function pos(ci,ri){const y=820-ci*135,off=[[-105,-12],[105,-12],[0,-58],[0,36]][ri];return [180+off[0],y+off[1]]}
+function mapa(){const W=360,H=900;let svg=`<svg viewBox="0 0 ${W} ${H}" class="mapsvg" role="img" aria-label="Mapa del árbol: seis capítulos con sus raíces">
  <defs><radialGradient id="gl"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
  <path d="M180 870 C170 700 195 560 180 40" stroke="#c68b59" stroke-width="22" fill="none" stroke-linecap="round" opacity=".35"/>`;
- CONEX.forEach(([x,y])=>{const f=allRoots.findIndex(r=>r.id===x),g=allRoots.findIndex(r=>r.id===y);const A=pos(Math.floor(f/3),f%3),B=pos(Math.floor(g/3),g%3);svg+=`<path d="M${A[0]} ${A[1]} Q180 ${(A[1]+B[1])/2} ${B[0]} ${B[1]}" stroke="#fff" stroke-opacity=".22" stroke-dasharray="4 5" fill="none"/>`});
+ CONEX.forEach(([x,y])=>{const f=allRoots.findIndex(r=>r.id===x),g=allRoots.findIndex(r=>r.id===y);const A=pos(...loc(f)),B=pos(...loc(g));svg+=`<path d="M${A[0]} ${A[1]} Q180 ${(A[1]+B[1])/2} ${B[0]} ${B[1]}" stroke="#fff" stroke-opacity=".22" stroke-dasharray="4 5" fill="none"/>`});
  CAPS.forEach((c,ci)=>{const col=COLOR[c.id],open=unlocked(ci),cy=820-ci*135;
   c.raices.forEach((r,ri)=>{const [x,y]=pos(ci,ri),dn=S.done[r.id];svg+=`<line x1="180" y1="${cy}" x2="${x}" y2="${y}" stroke="${col}" stroke-opacity=".6" stroke-width="3"/>
    <a href="#/r/${r.id}"><circle cx="${x}" cy="${y}" r="19" fill="${dn?col:"#10170f"}" stroke="${col}" stroke-width="3" opacity="${open?1:.35}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" fill="${dn?"#10170f":"#fff"}" font-family="system-ui">${dn?"✓":ri+1}</text><text x="${x}" y="${y+34}" text-anchor="middle" font-size="9" fill="#fff" opacity=".85" font-family="system-ui">${esc(r.t.replace(/^(La|El) (raíz|río|rama|flor|fruto) (de |del |de la |de los )?/i,""))}</text></a>`});
