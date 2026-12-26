@@ -28,7 +28,7 @@ function chapter(id){const i=CAPS.findIndex(c=>c.id===id),c=CAPS[i];if(!c)return
 function root(id){const c=CAPS.find(c=>c.raices.some(r=>r.id===id)),r=allRoots.find(r=>r.id===id);if(!r)return home();
  const idx=c.raices.indexOf(r),next=c.raices[idx+1];
  return `<a href="#/c/${c.id}">← ${esc(c.titulo)}</a><h1>${esc(r.t)}</h1><p>${tag(r.tag)}</p>${r.aviso?`<div class="warn"><b>⚠️ Con aviso.</b> Aquí hay temas con riesgo (retenciones, hiperventilación, plantas con interacciones, meditación intensa). Léelo en el curso con sus avisos completos y consulta antes si tienes problemas de corazón, tensión, epilepsia, embarazo o antecedentes psiquiátricos.</div>`:""}
- <p>${esc(r.txt)}</p><p>Para profundizar con fuentes: <a href="${BASE}${r.link[0]}" target="_blank" rel="noopener">${esc(r.link[1])}</a>.</p>
+ <p>${esc(r.txt)}</p>
  <p><button class="btn" id="done">${S.done[r.id]?"Ya recorrida ✓ (quitar)":"He recorrido esta raíz (+"+r.xp+")"}</button></p>
  <h2>Y ahora…</h2><a class="choice" href="#/c/${c.id}" style="text-decoration:none">Volver al capítulo y elegir otra raíz</a>${next?`<a class="choice" href="#/r/${next.id}" style="text-decoration:none">Seguir por «${esc(next.t)}»</a>`:""}`}
 function sugerir(txt){const hits=ASOC.filter(a=>a.k.test(txt));return hits}
@@ -43,7 +43,7 @@ function checkbox(){const hist=S.checks.slice(-8).reverse();
  <textarea id="ck" rows="4" placeholder="Hoy me noto…"></textarea><label>Ánimo ahora (1 mal – 5 bien)</label><select id="ck-m">${[1,2,3,4,5].map(n=>`<option ${n===3?"selected":""}>${n}</option>`).join("")}</select>
  <p><button class="btn" id="ck-go">Guardar y ver sugerencias</button></p><div id="ck-out"></div></div>
  ${hist.length?`<div class="card hist"><b>Tu progreso</b><div class="bar"><i style="width:${hist.reduce((a,h)=>a+(h.seg?+h.seg.mood:+h.mood),0)/hist.length*20}%"></i></div>${hist.map(h=>`<div>${new Date(h.ts).toLocaleDateString("es-ES")} · ánimo ${h.mood}${h.seg?` → ${h.seg.mood} (${esc(h.seg.ef)})`:""}<br><span class="mut">${esc(h.text.slice(0,140))}</span></div>`).join("")}</div>`:""}
- <p><button class="btn sec" id="exp">Copiar copia de seguridad</button> <button class="btn sec" id="imp">Restaurar</button></p>`}
+ <p><button class="btn sec" id="exp">Copiar copia de seguridad</button> <button class="btn sec" id="imp">Restaurar</button> <button class="btn sec" id="rst">Empezar de cero</button></p>`}
 function render(){head();const h=location.hash||"#/",p=h.split("/");let v;
  if(p[1]==="c")v=chapter(p[2]);else if(p[1]==="r")v=root(p[2]);else v=home();
  $("#app").innerHTML=v+checkbox();window.scrollTo(0,0);wire()}
@@ -54,9 +54,10 @@ function wire(){
   if(ALARM.test(txt)){S.checks.push({ts:Date.now(),text:txt,mood:+$("#ck-m").value,sug:[]});save();
    out.innerHTML=`<div class="warn"><b>Esto es más importante que cualquier ejercicio.</b> Lo que describes puede necesitar atención profesional ahora. Si hay dolor o opresión en el pecho, falta de aire o desmayo, llama al 112. Si piensas en hacerte daño, llama al 024 (línea de atención a la conducta suicida en España, gratuita) o al 112, o habla con una persona de confianza. No esperes a que pase.</div>`;return}
   const s=sugerir(txt);S.checks.push({ts:Date.now(),text:txt,mood:+$("#ck-m").value,sug:s.map(a=>({ej:a.ej,org:a.org}))});save();
-  out.innerHTML=s.length?`<div class="warn" style="border-color:#d6b25e;background:#262313"><b>Asociaciones de la tradición, no diagnóstico.</b> ${s.map(a=>`<p>🟡 <b>${esc(a.org)}</b> · ${esc(a.chakra)}.<br><b>Ejercicio suave:</b> ${esc(a.ej)}.<br><b>Bebida:</b> ${esc(a.beb)}.</p>`).join("")}<p class="mut">Mira las precauciones de cada planta en <a href="${BASE}alimentacion" target="_blank" rel="noopener">Alimentación y plantas</a>. Si el malestar persiste o empeora, consulta a un profesional. La próxima vez que entres te preguntaré cómo te fue.</p></div>`:`<div class="banner">Guardado. No he encontrado una asociación clara; prueba a describir qué notas en el cuerpo o qué emoción hay. Si el malestar persiste, consulta a un profesional.</div>`};
+  out.innerHTML=s.length?`<div class="warn" style="border-color:#d6b25e;background:#262313"><b>Asociaciones de la tradición, no diagnóstico.</b> ${s.map(a=>`<p>🟡 <b>${esc(a.org)}</b> · ${esc(a.chakra)}.<br><b>Ejercicio suave:</b> ${esc(a.ej)}.<br><b>Bebida:</b> ${esc(a.beb)}.</p>`).join("")}<p class="mut">Antes de tomar una planta, consulta sus precauciones e interacciones con un profesional sanitario. Si el malestar persiste o empeora, consulta a un profesional. La próxima vez que entres te preguntaré cómo te fue.</p></div>`:`<div class="banner">Guardado. No he encontrado una asociación clara; prueba a describir qué notas en el cuerpo o qué emoción hay. Si el malestar persiste, consulta a un profesional.</div>`};
  const sv=$("#s-save");if(sv)sv.onclick=()=>{const l=S.checks[S.checks.length-1];l.seg={ts:Date.now(),mood:+$("#s-mood").value,did:$("#s-did").value,ef:$("#s-ef").value,nota:$("#s-nota").value};save();render()};
  const ex=$("#exp");if(ex)ex.onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);ex.textContent="Copiado ✓"}catch(e){prompt("Copia este texto:",t)}};
+ const rs=$("#rst");if(rs)rs.onclick=()=>{if(confirm("¿Borrar tu progreso y tus entradas de este navegador?")){S={done:{},mis:{},checks:[]};save();location.hash="#/";render()}};
  const im=$("#imp");if(im)im.onclick=()=>{const t=prompt("Pega aquí tu copia de seguridad:");if(!t)return;try{S=Object.assign({done:{},mis:{},checks:[]},JSON.parse(t));save();render()}catch(e){alert("El texto no es una copia válida.")}};
 }
 window.addEventListener("hashchange",render);render();
