@@ -55,3 +55,23 @@ window.ASOC=[
  {k:/(espalda|cuello|hombro|rodilla|dolor|molest)/i,org:"Canales musculares y fascia (tradición: estancamiento de qi)",chakra:"el chakra más cercano a la zona (marco tradicional)",ej:"Movimiento suave y pequeño, al 70 %; si hay dolor agudo, para",beb:"Agua y, si procede, consulta a un profesional"}
 ];
 window.ALARM=/(dolor (fuerte )?(en el )?pecho|opresi[oó]n|falta de aire|no puedo respirar|desmay|hacerme da[nñ]o|suicid|quitarme la vida|no quiero vivir|acabar con todo)/i;
+
+window.COLOR={c1:"#7fd36b",c2:"#c68b59",c3:"#3fc1b5",c4:"#5fa8ff",c5:"#ff7eb6",c6:"#ffc94d"};
+// Conexiones entre raíces (lectura propia de cómo se relacionan los temas)
+window.CONEX=[
+ ["r1a","r4a","La atención empieza en la respiración: observarla es la puerta de la meditación."],
+ ["r1a","r4b","El frío y la respiración con retención son formas intensas de jugar con lo que aquí se aprende suave."],
+ ["r1a","r2a","En el Baduanjin la respiración acompaña al movimiento; primero natural, después coordinada."],
+ ["r1b","r2c","Estar de pie y pliegar desde la ingle son la misma idea: peso, pelvis y suelo."],
+ ["r1c","r5a","El criterio de la semilla se convierte en método: mirar cuánto se leyó de cada fuente."],
+ ["r2b","r3a","Los pies descalzos conectan con el canal del riñón en la tradición."],
+ ["r2a","r6c","La ruta de seis semanas integra el Baduanjin con respiración, atención y diario."],
+ ["r3a","r4c","Las emociones del mapa tradicional y los sueños son dos formas de observarte."],
+ ["r3b","r5b","Plantas y meditación intensa comparten una regla: lo natural también tiene precauciones."],
+ ["r4a","r6a","Atención sostenida y dialogar con las imágenes (Jung) son pasos de un mismo camino."],
+ ["r4b","r6b","Respirar fuerte lleva, en su versión extrema, a la holotrópica: de ahí los avisos."],
+ ["r4c","r6a","Los sueños son material de la imaginación activa de Jung."],
+ ["r5b","r6b","Los riesgos de la meditación y la respiración explican por qué la holotrópica va acompañada."],
+ ["r5c","r6b","El DMT endógeno es una hipótesis sin demostrar en torno a la respiración intensa."],
+ ["r3c","r3b","Lo que comes y lo que bebes forman un mismo capítulo: electrolitos, proteína e infusiones."]
+];
