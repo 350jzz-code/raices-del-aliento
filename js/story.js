@@ -15,14 +15,16 @@ window.CAPS=[
  raices:[
  {id:"r2a",t:"La raíz del brocado",d:"Baduanjin, las ocho piezas",xp:4,tag:"inv",txt:"Baduanjin es una serie suave de ocho ejercicios. Una revisión de 19 ensayos encontró mejoras en equilibrio y dolor en algunas poblaciones, con calidad mejorable. Se aprende con paciencia, y mejor con un profesor o grabándote.",link:null},
  {id:"r2b",t:"La raíz de los pies",d:"Descalzo y tierra",xp:3,tag:"trad",txt:"Caminar descalzo en suelo seguro despierta la planta del pie. La tradición lo vincula a arraigarse; lo que sí se puede decir es que entrena el equilibrio y la sensibilidad del pie. Cuidado con el frío y los cristales.",link:null},
- {id:"r2c",t:"La raíz de la pelvis",d:"Suelo pélvico y kua",xp:3,tag:"trad",txt:"Pliega desde la ingle (kua) y siente el suelo pélvico suelto, no apretado. Relajar esa zona es una idea que repiten varios maestros; lo prudente es contrastarlo con fisioterapia de suelo pélvico.",link:null}]},
+ {id:"r2c",t:"La raíz de la pelvis",d:"Suelo pélvico y kua",xp:3,tag:"trad",txt:"Pliega desde la ingle (kua) y siente el suelo pélvico suelto, no apretado. Relajar esa zona es una idea que repiten varios maestros; lo prudente es contrastarlo con fisioterapia de suelo pélvico.",link:null},
+ {id:"r2d",t:"La raíz del maestro prudente",d:"Señales de alerta",xp:3,tag:"seg",aviso:true,txt:"Un buen profesor te deja preguntar, no te aísla de tu gente, no te pide obediencia total, no te asusta «por tu bien» ni te dice que dejes el médico. Varios libros de este mundo cuentan maestros que engañan, retienen información o empujan al aislamiento; sus propios autores lo reconocen. Si algo así te pasa, habla con alguien de confianza o con un profesional.",link:null}]},
 {id:"c3",nivel:"Tronco",titulo:"III · El tronco y los ríos",
  intro:"El tronco sube. Por dentro, la tradición dibuja ríos: canales, órganos, emociones y estaciones. No es anatomía, es un mapa que ordena la experiencia; úsalo como mapa y no como diagnóstico.",
  mision:"Escoge una infusión de la tabla verificada y pruébala una semana solo si no te afecta ninguna precaución.",
  raices:[
  {id:"r3a",t:"El río de los canales",d:"Meridianos y órganos",xp:4,tag:"trad",txt:"La medicina china asocia cada órgano con una emoción, una estación y un canal: hígado e ira, corazón y alegría o inquietud, bazo y preocupación, pulmón y tristeza, riñón y miedo. Es un marco tradicional útil para observarte; no está demostrado como causa de enfermedad.",link:null},
  {id:"r3b",t:"El río de las plantas",d:"Infusiones con aviso",xp:4,tag:"trad",txt:"Hay plantas con monografía europea de uso tradicional (hinojo, tila, diente de león, espino albar, cola de caballo) y otras con estudios (hibisco). Todas con precauciones e interacciones; nunca sustituyen un tratamiento.",link:null,aviso:true},
- {id:"r3c",t:"El río del agua",d:"Sal, potasio, proteína",xp:3,tag:"inv",txt:"El cuerpo necesita electrolitos y proteína en cantidades razonables, y los excesos o defectos importan sobre todo con enfermedad renal o medicación. Las cifras de organismos oficiales están en el curso.",link:null}]},
+ {id:"r3c",t:"El río del agua",d:"Sal, potasio, proteína",xp:3,tag:"inv",txt:"El cuerpo necesita electrolitos y proteína en cantidades razonables, y los excesos o defectos importan sobre todo con enfermedad renal o medicación. Las cifras de organismos oficiales están en el curso.",link:null},
+ {id:"r3d",t:"El río del cuerpo que avisa",d:"Sensaciones y decisiones",xp:3,tag:"trad",txt:"El neurólogo Damasio defiende que las señales del cuerpo (nudo en el estómago, corazón rápido) influyen en cómo decidimos. Observarlas puede ayudarte a notar cuándo estás tenso, pero sentirte tranquilo no prueba que estés bien: ante dolor, mareo o malestar que persiste, consulta a un profesional. Qué relación tiene esto con el qigong es una idea mía, no del libro.",link:null}]},
 {id:"c4",nivel:"Ramas",titulo:"IV · Las ramas se abren",
  intro:"Las ramas buscan la luz: es el territorio de la mente. Aquí se mezclan la meditación, la respiración, el frío, los sueños y la música. Es también donde más afirmaciones sin respaldo circulan, así que llevas la linterna del criterio.",
  mision:"Haz una meditación de atención de 10 minutos tres veces esta semana y anota qué notaste.",
@@ -63,6 +65,8 @@ window.ALARM=/(dolor (fuerte )?(en el )?pecho|opresi[oó]n|falta de aire|no pued
 window.COLOR={c1:"#7fd36b",c2:"#c68b59",c3:"#3fc1b5",c4:"#5fa8ff",c5:"#ff7eb6",c6:"#ffc94d"};
 // Conexiones entre raíces (lectura propia de cómo se relacionan los temas)
 window.CONEX=[
+ ["r2d","r5d","Dudar con método y vigilar las señales de alerta son la misma habilidad."],
+ ["r3d","r1a","Las señales del cuerpo empiezan por aprender a notar la respiración sin forzarla."],
  ["r1d","r4d","Observar con curiosidad lo que pasa dentro prepara para preguntar quién observa."],
  ["r4d","r5d","Si el «yo» es un proceso, la duda sana también se aplica a lo que uno cree de sí mismo."],
  ["r6d","r1b","Estar de pie y atento al lugar es también una forma de gratitud con el entorno."],
