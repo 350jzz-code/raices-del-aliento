@@ -35,12 +35,12 @@ function root(id){const c=CAPS.find(c=>c.raices.some(r=>r.id===id)),r=allRoots.f
  ${(()=>{const L=CONEX.filter(c=>c[0]===id||c[1]===id);return L.length?`<h2>Conexiones</h2>${L.map(c=>{const o=allRoots.find(r=>r.id===(c[0]===id?c[1]:c[0]));return `<div class="card"><a href="#/r/${o.id}">${esc(o.t)}</a><br><span class="mut">${esc(c[2])}</span></div>`}).join("")}`:""})()}
  <h2>Y ahora…</h2><a class="choice" href="#/c/${c.id}" style="text-decoration:none">Volver al capítulo y elegir otra raíz</a>${next?`<a class="choice" href="#/r/${next.id}" style="text-decoration:none">Seguir por «${esc(next.t)}»</a>`:""}</div>`}
 function loc(k){for(let ci=0;ci<CAPS.length;ci++){if(k<CAPS[ci].raices.length)return [ci,k];k-=CAPS[ci].raices.length}}
-function pos(ci,ri){const y=820-ci*135,off=[[-105,-12],[105,-12],[0,-58],[0,36]][ri];return [180+off[0],y+off[1]]}
-function mapa(){const W=360,H=900;let svg=`<svg viewBox="0 0 ${W} ${H}" class="mapsvg" role="img" aria-label="Mapa del árbol: seis capítulos con sus raíces">
+function pos(ci,ri){const y=985-ci*165,off=[[-105,-12],[105,-12],[0,-58],[0,36]][ri];return [180+off[0],y+off[1]]}
+function mapa(){const W=360,H=1065;let svg=`<svg viewBox="0 0 ${W} ${H}" class="mapsvg" role="img" aria-label="Mapa del árbol: seis capítulos con sus raíces">
  <defs><radialGradient id="gl"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
- <path d="M180 870 C170 700 195 560 180 40" stroke="#c68b59" stroke-width="22" fill="none" stroke-linecap="round" opacity=".35"/>`;
+ <path d="M180 1035 C170 830 195 660 180 60" stroke="#c68b59" stroke-width="22" fill="none" stroke-linecap="round" opacity=".35"/>`;
  CONEX.forEach(([x,y])=>{const f=allRoots.findIndex(r=>r.id===x),g=allRoots.findIndex(r=>r.id===y);const A=pos(...loc(f)),B=pos(...loc(g));svg+=`<path d="M${A[0]} ${A[1]} Q180 ${(A[1]+B[1])/2} ${B[0]} ${B[1]}" stroke="#fff" stroke-opacity=".22" stroke-dasharray="4 5" fill="none"/>`});
- CAPS.forEach((c,ci)=>{const col=COLOR[c.id],open=unlocked(ci),cy=820-ci*135;
+ CAPS.forEach((c,ci)=>{const col=COLOR[c.id],open=unlocked(ci),cy=985-ci*165;
   c.raices.forEach((r,ri)=>{const [x,y]=pos(ci,ri),dn=S.done[r.id];svg+=`<line x1="180" y1="${cy}" x2="${x}" y2="${y}" stroke="${col}" stroke-opacity=".6" stroke-width="3"/>
    <a href="#/r/${r.id}"><circle cx="${x}" cy="${y}" r="19" fill="${dn?col:"#10170f"}" stroke="${col}" stroke-width="3" opacity="${open?1:.35}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" fill="${dn?"#10170f":"#fff"}" font-family="system-ui">${dn?"✓":ri+1}</text><text x="${x}" y="${y+34}" text-anchor="middle" font-size="9" fill="#fff" opacity=".85" font-family="system-ui">${esc(r.t.replace(/^(La|El) (raíz|río|rama|flor|fruto) (de |del |de la |de los )?/i,""))}</text></a>`});
   svg+=`<a href="#/c/${c.id}"><circle cx="180" cy="${cy}" r="30" fill="url(#gl)"/><circle cx="180" cy="${cy}" r="22" fill="${col}" opacity="${open?1:.4}"/><text x="180" y="${cy+5}" text-anchor="middle" font-size="13" font-weight="700" fill="#10170f" font-family="system-ui">${["I","II","III","IV","V","VI"][ci]}</text></a>`});
