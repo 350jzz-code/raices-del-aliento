@@ -1,4 +1,4 @@
-// Contenido del libro-aventura. Textos propios y breves; el detalle y las fuentes están en el curso.
+// Contenido del historia. Textos propios y breves; el detalle y las fuentes están en el curso.
 window.NIVELES=[{min:0,n:"Semilla"},{min:10,n:"Raíz"},{min:25,n:"Tronco"},{min:40,n:"Ramas"},{min:55,n:"Flor"},{min:70,n:"Fruto"}];
 window.CAPS=[
 {id:"c1",nivel:"Semilla",titulo:"I · La semilla escucha",

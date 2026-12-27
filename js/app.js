@@ -17,7 +17,9 @@ function banner(){const l=S.checks[S.checks.length-1];if(!l)return `<div class="
  const d=days(l.ts);if(d>=5)return `<div class="banner">Hace ${d} días que no te escribes. Un minuto abajo, en «cómo te sientes hoy», mantiene el hilo.</div>`;
  if(d>=3)return `<div class="banner">Han pasado ${d} días desde tu última entrada: ¿cómo estás hoy?</div>`;return ""}
 function home(){const [n,x]=nivel();
- return `<h1>Raíces del Aliento</h1><p class="mut">Un libro-aventura donde tus decisiones echan raíces. Cada capítulo tiene varias raíces: recorre al menos dos para abrir el siguiente, y vuelve cuando quieras. Eres <b>${n}</b> y llevas ${x} de 80 puntos.</p>
+ return `<h1>Raíces del Aliento</h1><p class="mut">Una historia para aprender a parar, notar tu cuerpo y tu respiración, y distinguir qué es cierto de qué solo suena bien. Eres <b>${n}</b> y llevas ${x} de 80 puntos.</p>
+ <div class="card"><h3>Qué vas a hacer aquí</h3><p>Seguirás a un personaje por un valle donde hay un árbol sin hojas. En cada capítulo hay una escena corta, decisiones que eliges tú y <b>un ejercicio real</b> de pocos minutos. Un capítulo al día es suficiente.</p><p><b>Para qué sirve:</b> practicar atención y calma con ejercicios seguros, y aprender a preguntar «¿quién lo ha demostrado?» antes de creerte un vídeo o una promesa.</p><p><a class="btn" href="#/historia" style="text-decoration:none">${S.h&&S.h.s&&S.h.s!=="inicio"?"Continuar la historia":"Empezar la historia"}</a></p></div>
+ <h3>Las raíces</h3><p class="mut">Temas sueltos para explorar cuando quieras: recorre al menos dos de cada capítulo para abrir el siguiente.</p>
  <div class="bar"><i style="width:${x/80*100}%"></i></div><p><a class="btn" href="#/mapa" style="text-decoration:none">🗺️ Ver el mapa del árbol</a></p>${banner()}
  <div class="grid">${CAPS.map((c,i)=>unlocked(i)?`<a class="node" href="#/c/${c.id}" style="--ac:${COLOR[c.id]}"><b>${esc(c.titulo)}</b><small class="mut">${esc(c.nivel)} · ${walked(c)}/${c.raices.length} raíces${S.mis[c.id]?" · misión ✓":""}</small></a>`:`<div class="node lock" style="--ac:${COLOR[c.id]}"><b>${esc(c.titulo)}</b><small class="mut">🔒 Recorre dos raíces del capítulo anterior</small></div>`).join("")}</div>`}
 function chapter(id){const i=CAPS.findIndex(c=>c.id===id),c=CAPS[i];if(!c)return home();if(!unlocked(i))return `<p>Este capítulo aún está cerrado.</p><a href="#/">Volver</a>`;
@@ -59,7 +61,7 @@ function checkbox(){const hist=S.checks.slice(-8).reverse();
  ${hist.length?`<div class="card hist"><b>Tu progreso</b><div class="bar"><i style="width:${hist.reduce((a,h)=>a+(h.seg?+h.seg.mood:+h.mood),0)/hist.length*20}%"></i></div>${hist.map(h=>`<div>${new Date(h.ts).toLocaleDateString("es-ES")} · ánimo ${h.mood}${h.seg?` → ${h.seg.mood} (${esc(h.seg.ef)})`:""}<br><span class="mut">${esc(h.text.slice(0,140))}</span></div>`).join("")}</div>`:""}
  <p><button class="btn sec" id="exp">Copiar copia de seguridad</button> <button class="btn sec" id="imp">Restaurar</button> <button class="btn sec" id="rst">Empezar de cero</button></p>`}
 function render(){head();const h=location.hash||"#/",p=h.split("/");let v;
- if(p[1]==="mapa")v=mapa();else if(p[1]==="c")v=chapter(p[2]);else if(p[1]==="r")v=root(p[2]);else v=home();
+ if(p[1]==="mapa")v=mapa();else if(p[1]==="c")v=chapter(p[2]);else if(p[1]==="r")v=root(p[2]);else if(p[1]==="historia")v=window.RDA_HIST();else v=home();
  $("#app").innerHTML=v+checkbox();window.scrollTo(0,0);wire()}
 function wire(){
  const m=$("#mis");if(m)m.onchange=()=>{const id=location.hash.split("/")[2];S.mis[id]=m.checked;save();render()};
@@ -74,5 +76,6 @@ function wire(){
  const rs=$("#rst");if(rs)rs.onclick=()=>{if(confirm("¿Borrar tu progreso y tus entradas de este navegador?")){S={done:{},mis:{},checks:[]};save();location.hash="#/";render()}};
  const im=$("#imp");if(im)im.onclick=()=>{const t=prompt("Pega aquí tu copia de seguridad:");if(!t)return;try{S=Object.assign({done:{},mis:{},checks:[]},JSON.parse(t));save();render()}catch(e){alert("El texto no es una copia válida.")}};
 }
+window.RDA={esc,save,render,get S(){return S}};
 window.addEventListener("hashchange",render);render();
 })();
