@@ -26,7 +26,7 @@ const render=()=>{const h=S(),sc=SC[h.s]||SC.inicio;
  if(sc.ex)body+=`<div class="card"><p><button class="btn" id="h-timer">Empezar 3 minutos</button> <span id="h-clock" class="mut"></span></p></div>`;
  if(sc.diary)body+=`<label>Tu línea de hoy</label><textarea id="h-note" rows="2">${esc(h.notes.ch1||"")}</textarea>`;
  body+=(sc.ch||[]).map(c=>`<button class="choice" data-hgo="${c[1]}" data-hef="${c[2]||""}">${esc(c[0])}</button>`).join("")+"</div>";
- if(sc.fin){h.done=true;h.ts=h.ts||Date.now();E.save();const hrs=Math.max(0,20-Math.floor((Date.now()-h.ts)/36e5));body+=`<div class="banner">Criterio ganado hoy: <b>${h.crit}</b>. ${hrs>0?"El capítulo 2 se abrirá en unas "+hrs+" horas (la savia sube un capítulo al día).":"Ya podría abrirse el capítulo 2 (todavía no está escrito: esto es una muestra)."}</div><p class="mut">Esto es una <b>muestra</b> del capítulo 1 para que la revises. El resto de la web (raíces, mapa y caja «cómo te sientes hoy») sigue como estaba.</p><p><button class="btn sec" id="h-reset">Volver a empezar la historia</button></p>`}
+ if(sc.fin){h.done=true;h.ts=h.ts||Date.now();E.save();body+=`<div class="banner">Criterio ganado hoy: <b>${h.crit}</b>. Te sugerimos un capítulo al día para que dé tiempo a asentar lo que notas, pero puedes seguir cuando quieras (el capítulo 2 aún no está escrito: esto es una muestra).</div><p class="mut">Esto es una <b>muestra</b> del capítulo 1 para que la revises. El resto de la web (raíces, mapa y caja «cómo te sientes hoy») sigue como estaba.</p><p><button class="btn sec" id="h-reset">Volver a empezar la historia</button></p>`}
  return body};
 window.RDA_HIST=()=>render();
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.dataset)return;
