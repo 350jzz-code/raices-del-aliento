@@ -20,6 +20,7 @@ function home(){
  return `<h1>Raíces del Aliento</h1><p class="mut">Una historia para aprender a parar, notar tu cuerpo y tu respiración, y distinguir qué es cierto de qué solo suena bien. Cada capítulo son unos minutos: una escena, un ejercicio real y una línea en tu cuaderno. Un capítulo al día es suficiente.</p>
  <p><a class="btn big" href="#/historia" style="text-decoration:none">${window.RDA_HIST_CTA()} la historia →</a></p>
  <h3>Tu camino</h3>${window.RDA_HIST_LIST()}
+ <p><button class="btn sec" id="rst">↺ Empezar de cero</button> <button class="btn sec" id="exp">Copiar copia de seguridad</button> <button class="btn sec" id="imp">Restaurar</button></p>
  ${banner()}
  <p class="mut" style="margin-top:28px"><small>Más: <a href="#/mapa">mapa del árbol</a> · <a href="#cuaderno">cómo te sientes hoy (abajo)</a></small></p>`}
 function chapter(id){const i=CAPS.findIndex(c=>c.id===id),c=CAPS[i];if(!c)return home();if(!unlocked(i))return `<p>Este capítulo aún está cerrado.</p><a href="#/">Volver</a>`;
@@ -58,7 +59,7 @@ function checkbox(){const hist=S.checks.slice(-8).reverse();
  <textarea id="ck" rows="4" placeholder="Hoy me noto…"></textarea><label>Ánimo ahora (1 mal – 5 bien)</label><select id="ck-m">${[1,2,3,4,5].map(n=>`<option ${n===3?"selected":""}>${n}</option>`).join("")}</select>
  <p><button class="btn" id="ck-go">Guardar y ver sugerencias</button></p><div id="ck-out"></div></div>
  ${hist.length?`<div class="card hist"><b>Tu progreso</b><div class="bar"><i style="width:${hist.reduce((a,h)=>a+(h.seg?+h.seg.mood:+h.mood),0)/hist.length*20}%"></i></div>${hist.map(h=>`<div>${new Date(h.ts).toLocaleDateString("es-ES")} · ánimo ${h.mood}${h.seg?` → ${h.seg.mood} (${esc(h.seg.ef)})`:""}<br><span class="mut">${esc(h.text.slice(0,140))}</span></div>`).join("")}</div>`:""}
- <p><button class="btn sec" id="exp">Copiar copia de seguridad</button> <button class="btn sec" id="imp">Restaurar</button> <button class="btn sec" id="rst">Empezar de cero</button></p>`}
+`}
 function render(){head();const h=location.hash||"#/",p=h.split("/");let v;
  if(p[1]==="mapa")v=mapa();else if(p[1]==="c")v=chapter(p[2]);else if(p[1]==="r")v=root(p[2]);else if(p[1]==="historia")v=window.RDA_HIST();else v=home();
  $("#app").innerHTML=v+((h==="#/"||h===""||h==="#")?"<span id=\"cuaderno\"></span>"+checkbox():"");window.scrollTo(0,0);wire()}
