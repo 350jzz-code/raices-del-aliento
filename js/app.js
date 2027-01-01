@@ -12,17 +12,16 @@ const nivel=()=>{const x=Math.round(xp()/maxXp*80);let n=NIVELES[0].n;NIVELES.fo
 const walked=c=>c.raices.filter(r=>S.done[r.id]).length;
 const unlocked=i=>i===0||walked(CAPS[i-1])>=2;
 const days=ts=>Math.floor((Date.now()-ts)/864e5);
-function head(){const [n,x]=nivel();$("#lvl").textContent=`${n} · ${x}/80`}
+function head(){$("#lvl").textContent=window.RDA_HIST_POS?window.RDA_HIST_POS():""}
 function banner(){const l=S.checks[S.checks.length-1];if(!l)return `<div class="banner">Cuando quieras, escribe abajo cómo te sientes hoy. La primera entrada abre tu historia de seguimiento.</div>`;
  const d=days(l.ts);if(d>=5)return `<div class="banner">Hace ${d} días que no te escribes. Un minuto abajo, en «cómo te sientes hoy», mantiene el hilo.</div>`;
  if(d>=3)return `<div class="banner">Han pasado ${d} días desde tu última entrada: ¿cómo estás hoy?</div>`;return ""}
-function home(){const [n,x]=nivel();
- return `<h1>Raíces del Aliento</h1><p class="mut">Una historia para aprender a parar, notar tu cuerpo y tu respiración, y distinguir qué es cierto de qué solo suena bien. Eres <b>${n}</b> y llevas ${x} de 80 puntos.</p>
- <div class="card"><h3>Qué vas a hacer aquí</h3><p>Seguirás a un personaje por un valle donde hay un árbol sin hojas. En cada capítulo hay una escena corta, decisiones que eliges tú y <b>un ejercicio real</b> de pocos minutos. Un capítulo al día es suficiente.</p><p><b>Para qué sirve:</b> practicar atención y calma con ejercicios seguros, y aprender a preguntar «¿quién lo ha demostrado?» antes de creerte un vídeo o una promesa.</p><p><a class="btn" href="#/historia" style="text-decoration:none">${window.RDA_HIST_STARTED&&window.RDA_HIST_STARTED()?"Continuar la historia":"Empezar la historia"}</a></p></div>
- <h3>Los seis capítulos</h3><div class="grid">${window.RDA_HIST_LIST()}</div>
- <h3>Las raíces</h3><p class="mut">Temas sueltos para explorar cuando quieras: recorre al menos dos de cada capítulo para abrir el siguiente.</p>
- <div class="bar"><i style="width:${x/80*100}%"></i></div><p><a class="btn" href="#/mapa" style="text-decoration:none">🗺️ Ver el mapa del árbol</a></p>${banner()}
- <div class="grid">${CAPS.map((c,i)=>unlocked(i)?`<a class="node" href="#/c/${c.id}" style="--ac:${COLOR[c.id]}"><b>${esc(c.titulo)}</b><small class="mut">${esc(c.nivel)} · ${walked(c)}/${c.raices.length} raíces${S.mis[c.id]?" · misión ✓":""}</small></a>`:`<div class="node lock" style="--ac:${COLOR[c.id]}"><b>${esc(c.titulo)}</b><small class="mut">🔒 Recorre dos raíces del capítulo anterior</small></div>`).join("")}</div>`}
+function home(){
+ return `<h1>Raíces del Aliento</h1><p class="mut">Una historia para aprender a parar, notar tu cuerpo y tu respiración, y distinguir qué es cierto de qué solo suena bien. Cada capítulo son unos minutos: una escena, un ejercicio real y una línea en tu cuaderno. Un capítulo al día es suficiente.</p>
+ <p><a class="btn big" href="#/historia" style="text-decoration:none">${window.RDA_HIST_CTA()} la historia →</a></p>
+ <h3>Tu camino</h3>${window.RDA_HIST_LIST()}
+ ${banner()}
+ <p class="mut" style="margin-top:28px"><small>Más: <a href="#/mapa">mapa del árbol</a> · <a href="#cuaderno">cómo te sientes hoy (abajo)</a></small></p>`}
 function chapter(id){const i=CAPS.findIndex(c=>c.id===id),c=CAPS[i];if(!c)return home();if(!unlocked(i))return `<p>Este capítulo aún está cerrado.</p><a href="#/">Volver</a>`;
  return `<div style="--ac:${COLOR[c.id]}"><a href="#/">← Inicio</a> · <a href="#/mapa">Mapa del árbol</a><h1 class="ac">${esc(c.titulo)}</h1><p>${esc(c.intro)}</p>
  <h2>¿Qué raíz sigues?</h2>${c.raices.map(r=>`<a class="choice" href="#/r/${r.id}" style="text-decoration:none"><b>${S.done[r.id]?"✓ ":""}${esc(r.t)}</b><small>${esc(r.d)} · +${r.xp} puntos</small></a>`).join("")}
@@ -30,11 +29,10 @@ function chapter(id){const i=CAPS.findIndex(c=>c.id===id),c=CAPS[i];if(!c)return
  ${i<CAPS.length-1?`<p>${unlocked(i+1)?`<a class="btn" href="#/c/${CAPS[i+1].id}" style="text-decoration:none">Seguir al capítulo siguiente →</a>`:`<span class="mut">Recorre dos raíces para abrir el siguiente capítulo.</span>`}</p>`:`<p class="mut">Has llegado al fruto. Vuelve atrás cuando quieras: el árbol sigue creciendo.</p>`}</div>`}
 function root(id){const c=CAPS.find(c=>c.raices.some(r=>r.id===id)),r=allRoots.find(r=>r.id===id);if(!r)return home();
  const idx=c.raices.indexOf(r),next=c.raices[idx+1];
- return `<div style="--ac:${COLOR[c.id]}"><a href="#/c/${c.id}">← ${esc(c.titulo)}</a><h1 class="ac">${esc(r.t)}</h1><p>${tag(r.tag)}</p>${r.aviso?`<div class="warn"><b>⚠️ Con aviso.</b> Aquí hay temas con riesgo (retenciones, hiperventilación, plantas con interacciones, meditación intensa). Léelo en el curso con sus avisos completos y consulta antes si tienes problemas de corazón, tensión, epilepsia, embarazo o antecedentes psiquiátricos.</div>`:""}
+ return `<div style="--ac:${COLOR[c.id]}"><a href="#/historia">← Volver a la historia</a><h1 class="ac">${esc(r.t)}</h1><p>${tag(r.tag)}</p>${r.aviso?`<div class="warn"><b>⚠️ Con aviso.</b> Aquí hay temas con riesgo (retenciones, hiperventilación, plantas con interacciones, meditación intensa). Léelo en el curso con sus avisos completos y consulta antes si tienes problemas de corazón, tensión, epilepsia, embarazo o antecedentes psiquiátricos.</div>`:""}
  <p>${esc(r.txt)}</p>
- <p><button class="btn" id="done">${S.done[r.id]?"Ya recorrida ✓ (quitar)":"He recorrido esta raíz (+"+r.xp+")"}</button></p>
- ${(()=>{const L=CONEX.filter(c=>c[0]===id||c[1]===id);return L.length?`<h2>Conexiones</h2>${L.map(c=>{const o=allRoots.find(r=>r.id===(c[0]===id?c[1]:c[0]));return `<div class="card"><a href="#/r/${o.id}">${esc(o.t)}</a><br><span class="mut">${esc(c[2])}</span></div>`}).join("")}`:""})()}
- <h2>Y ahora…</h2><a class="choice" href="#/c/${c.id}" style="text-decoration:none">Volver al capítulo y elegir otra raíz</a>${next?`<a class="choice" href="#/r/${next.id}" style="text-decoration:none">Seguir por «${esc(next.t)}»</a>`:""}</div>`}
+ <p><button class="btn sec" id="done">${S.done[r.id]?"Leída ✓ (quitar marca)":"Marcar como leída"}</button></p>
+ <p><a class="btn big" href="#/historia" style="text-decoration:none">← Volver a la historia</a></p></div>`}
 function loc(k){for(let ci=0;ci<CAPS.length;ci++){if(k<CAPS[ci].raices.length)return [ci,k];k-=CAPS[ci].raices.length}}
 function pos(ci,ri){const y=985-ci*165,off=[[-105,-12],[105,-12],[0,-58],[0,36]][ri];return [180+off[0],y+off[1]]}
 function mapa(){const W=360,H=1065;let svg=`<svg viewBox="0 0 ${W} ${H}" class="mapsvg" role="img" aria-label="Mapa del árbol: seis capítulos con sus raíces">
@@ -63,7 +61,7 @@ function checkbox(){const hist=S.checks.slice(-8).reverse();
  <p><button class="btn sec" id="exp">Copiar copia de seguridad</button> <button class="btn sec" id="imp">Restaurar</button> <button class="btn sec" id="rst">Empezar de cero</button></p>`}
 function render(){head();const h=location.hash||"#/",p=h.split("/");let v;
  if(p[1]==="mapa")v=mapa();else if(p[1]==="c")v=chapter(p[2]);else if(p[1]==="r")v=root(p[2]);else if(p[1]==="historia")v=window.RDA_HIST();else v=home();
- $("#app").innerHTML=v+checkbox();window.scrollTo(0,0);wire()}
+ $("#app").innerHTML=v+((h==="#/"||h===""||h==="#")?"<span id=\"cuaderno\"></span>"+checkbox():"");window.scrollTo(0,0);wire()}
 function wire(){
  const m=$("#mis");if(m)m.onchange=()=>{const id=location.hash.split("/")[2];S.mis[id]=m.checked;save();render()};
  const d=$("#done");if(d)d.onclick=()=>{const id=location.hash.split("/")[2];S.done[id]=!S.done[id];save();render()};
