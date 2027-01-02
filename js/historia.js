@@ -13,8 +13,9 @@ function render(){const h=S();
  if(h.recap&&h.done[h.recap])return recap(h,h.recap);
  const ch=H()[h.c]||H().c1,sc=ch.sc[h.s]||ch.sc[ch.ini],o=order(),i=o.indexOf(h.c);
  let b=`<p class="mut"><a href="#/">← Inicio</a> · Capítulo ${i+1} de ${o.length} · ~${ch.min||5} min · <b>${esc(sc.t)}</b></p><div class="card hist-scene">${paras(sc,h)}`;
+ if(sc.vid)b+=`<div class="card vid"><b>🎬 Para ver</b><p><a class="btn" href="${sc.vid.u}" target="_blank" rel="noopener">${esc(sc.vid.t)}</a></p><p class="mut"><small>${esc(sc.vid.n)} Se abre en otra pestaña; vuelve aquí cuando termines.</small></p></div>`;
  if(sc.nota)b+=`<details class="xtra"><summary>ⓘ Una cosa más</summary><p>${sc.nota}</p></details>`;
- if(sc.ex)b+=`<div class="card"><p><button class="btn" id="h-timer" data-s="${sc.ex}">Empezar ${Math.round(sc.ex/60)} min</button> <span id="h-clock" class="mut"></span></p></div>`;
+ if(sc.ex)b+=`<div class="card"><p><button class="btn" id="h-timer" data-s="${sc.ex}">Empezar ${Math.round(sc.ex/60)} min</button> <span id="h-clock" class="mut"></span></p><p id="h-cue"></p></div>`;
  if(sc.diary)b+=`<label>Tu línea de hoy</label><textarea id="h-note" rows="3">${esc(h.notes[h.c]||"")}</textarea>`;
  const cs=sc.ch||[];b+=cs.map((c,j)=>`<button class="${cs.length===1?"btn big":"choice"}" data-hgo="${c[1]}" data-hef="${c[2]||""}">${esc(c[0])}</button>`).join("")+"</div>";
  if(sc.fin){h.done[h.c]=true;R().save();const nx=o[i+1];
@@ -31,7 +32,7 @@ document.addEventListener("click",e=>{const t=e.target.closest?e.target.closest(
  if(t.dataset.hredo){h.c=t.dataset.hredo;h.s=H()[h.c].ini;h.recap=null;R().save();window.scrollTo(0,0);R().render();return}
  if(t.dataset.hnext){h.recap=null;h.c=t.dataset.hnext;h.s=H()[h.c].ini;R().save();window.scrollTo(0,0);R().render();return}
  if(t.dataset.hgo){const ef=t.dataset.hef;if(ef&&ef.includes(":")){const k=ef.indexOf(":");h.notes[ef.slice(0,k)]=ef.slice(k+1)}const n=document.getElementById("h-note");if(n)h.notes[h.c]=n.value;h.recap=null;h.s=t.dataset.hgo;R().save();window.scrollTo(0,0);R().render();return}
- if(t.id==="h-timer"&&!timer){let sec=+t.dataset.s||180;const c=document.getElementById("h-clock");const tick=()=>{if(!document.getElementById("h-clock")){clearInterval(timer);timer=null;return}c.textContent=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");if(sec--<=0){clearInterval(timer);timer=null;c.textContent="Terminado. Puedes seguir."}};tick();timer=setInterval(tick,1000)}
+ if(t.id==="h-timer"&&!timer){let sec=+t.dataset.s||180;const c=document.getElementById("h-clock");const total=sec,P=((H()[S().c].sc[S().s]||{}).pautas)||[];const tick=()=>{if(!document.getElementById("h-clock")){clearInterval(timer);timer=null;return}c.textContent=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");const el=total-sec;let cue="";for(const q of P)if(q[0]<=el)cue=q[1];const cu=document.getElementById("h-cue");if(cu)cu.textContent=cue;if(sec--<=0){clearInterval(timer);timer=null;c.textContent="Terminado. Puedes seguir."}};tick();timer=setInterval(tick,1000)}
 });
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="h-note"){const h=S();h.notes[h.c]=e.target.value;R().save()}});
 })();
